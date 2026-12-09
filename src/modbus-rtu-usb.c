@@ -516,8 +516,6 @@ static int _modbus_rtu_usb_connect(modbus_t *ctx)
             continue;
         }
 
-        libusb_reset_device(dev_handle);
-
         if (dev_desc.iManufacturer) {
             memset(&vendor_buffer, 0, sizeof(vendor_buffer));
             r = libusb_get_string_descriptor_ascii(dev_handle,
@@ -573,6 +571,8 @@ static int _modbus_rtu_usb_connect(modbus_t *ctx)
         }
 
         if (is_match) {
+            libusb_reset_device(dev_handle);
+
             if (ctx->debug) {
                 printf("Found Device %lld (Path %s):\n", (long long int) i, path_buffer);
                 printf("  Vendor ID: 0x%04x\n", ud.vid);
